@@ -189,19 +189,30 @@ function getAudioFingerprint() {
 }
 getAudioFingerprint();
 
-// --- 5. الشبكة و WebRTC ---
-fetch('https://ipapi.co')
-    .then(res => res.json())
-    .then(data => {
+// --- 5. الشبكة و WebRTC (مصحح مع خادم بديل) ---
+async function getNetworkInfo() {
+    try {
+        const res = await fetch('https://ipapi.co');
+        if (!res.ok) throw new Error('فشل الطلب الأول');
+        const data = await res.json();
         document.getElementById('ip').textContent = data.ip || 'غير متاح';
         document.getElementById('location').textContent = `${data.country_name || ''} - ${data.city || ''}`;
         document.getElementById('isp').textContent = data.org || 'غير متاح';
-    })
-    .catch(() => {
-        document.getElementById('ip').textContent = 'تعذر الجلب';
-        document.getElementById('location').textContent = '-';
-        document.getElementById('isp').textContent = '-';
-    });
+    } catch (e) {
+        try {
+            const res2 = await fetch('https://ipwho.is');
+            const data2 = await res2.json();
+            document.getElementById('ip').textContent = data2.ip || 'غير متاح';
+            document.getElementById('location').textContent = `${data2.country || ''} - ${data2.city || ''}`;
+            document.getElementById('isp').textContent = data2.connection?.isp || 'غير متاح';
+        } catch (err) {
+            document.getElementById('ip').textContent = 'محظور بواسطة مانع الإعلانات أو إعدادات المتصفح';
+            document.getElementById('location').textContent = '-';
+            document.getElementById('isp').textContent = '-';
+        }
+    }
+}
+getNetworkInfo();
 
 function checkWebRTC() {
     try {
