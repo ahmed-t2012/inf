@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الفاحص الشامل المتقدم لبيانات المتصفح</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0d1117;
+            color: #c9d1d9;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            background-color: #161b22;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #30363d;
+        }
+        h1 {
+            text-align: center;
+            color: #58a6ff;
+            margin-bottom: 5px;
+        }
+        p.subtitle {
+            text-align: center;
+            color: #8b949e;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+        .section {
+            margin-bottom: 20px;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .section-header {
+            background-color: #21262d;
+            padding: 12px 15px;
+            font-weight: bold;
+            color: #58a6ff;
+            border-bottom: 1px solid #30363d;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        td {
+            padding: 10px 15px;
+            border-bottom: 1px solid #21262d;
+            word-break: break-word;
+            font-size: 14px;
+        }
+        td.label {
+            width: 35%;
+            font-weight: bold;
+            color: #8b949e;
+        }
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        button {
+            background-color: #238636;
+            color: #ffffff;
+            border: none;
+            padding: 10px 18px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        button:hover {
+            background-color: #2ea043;
+        }
+        button.export-btn {
+            background-color: #1f6feb;
+        }
+        button.export-btn:hover {
+            background-color: #388bfd;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>الفاحص الشامل المتقدم لبيانات المتصفح</h1>
+    <p class="subtitle">عرض تقني محلي لجميع البيانات التي يتيحها المتصفح والنظام للمواقع</p>
+
+    <div class="btn-group">
+        <button class="export-btn" onclick="exportReport()">تحميل التقرير كملف نصي (TXT)</button>
+    </div>
+
+    <!-- 1. الشبكة والموقع -->
+    <div class="section">
+        <div class="section-header">1. الشبكة والموقع التقريبي (IP & Network)</div>
+        <table>
+            <tr><td class="label">عنوان IP العام:</td><td id="ip">جاري الفحص...</td></tr>
+            <tr><td class="label">الدولة والمدينة:</td><td id="location">جاري الفحص...</td></tr>
+            <tr><td class="label">مزود الخدمة (ISP):</td><td id="isp">جاري الفحص...</td></tr>
+            <tr><td class="label">عناوين WebRTC المحلية:</td><td id="webrtc">جاري الفحص...</td></tr>
+            <tr><td class="label">حالة الاتصال بالإنترنت:</td><td id="onlineStatus"></td></tr>
+            <tr><td class="label">نوع وسرعة الشبكة:</td><td id="connection">غير متاح</td></tr>
+        </table>
+    </div>
+
+    <!-- 2. النظام والمتصفح -->
+    <div class="section">
+        <div class="section-header">2. معلومات النظام والمتصفح</div>
+        <table>
+            <tr><td class="label">وكيل المستخدم (User Agent):</td><td id="ua"></td></tr>
+            <tr><td class="label">المنصة / نظام التشغيل:</td><td id="platform"></td></tr>
+            <tr><td class="label">اللغات المفضلة:</td><td id="languages"></td></tr>
+            <tr><td class="label">المنطقة الزمنية والتوقيت:</td><td id="timezone"></td></tr>
+            <tr><td class="label">تفعيل ملفات الارتباط (Cookies):</td><td id="cookies"></td></tr>
+            <tr><td class="label">خيار عدم التتبع (DNT):</td><td id="dnt"></td></tr>
+            <tr><td class="label">وضع الأتمتة (WebDriver):</td><td id="webdriver"></td></tr>
+            <tr><td class="label">الصفحة المرجعية (Referrer):</td><td id="referrer"></td></tr>
+        </table>
+    </div>
+
+    <!-- 3. العتاد والشاشة -->
+    <div class="section">
+        <div class="section-header">3. مواصفات العتاد والشاشة والطاقة</div>
+        <table>
+            <tr><td class="label">الدقة الكلية للشاشة:</td><td id="screenRes"></td></tr>
+            <tr><td class="label">المساحة المتاحة للعرض:</td><td id="availScreen"></td></tr>
+            <tr><td class="label">أبعاد نافذة المتصفح الحالية:</td><td id="windowSize"></td></tr>
+            <tr><td class="label">نسبة كثافة البكسل (Pixel Ratio):</td><td id="pixelRatio"></td></tr>
+            <tr><td class="label">عمق الألوان ونطاقها:</td><td id="colorDepth"></td></tr>
+            <tr><td class="label">نقاط اللمس المدعومة:</td><td id="touchPoints"></td></tr>
+            <tr><td class="label">أنوية المعالج المنطقية:</td><td id="cores"></td></tr>
+            <tr><td class="label">الذاكرة العشوائية (RAM):</td><td id="ram"></td></tr>
+            <tr><td class="label">بطاقة الرسوميات (GPU):</td><td id="gpu"></td></tr>
+            <tr><td class="label">حالة البطارية:</td><td id="battery">جاري الفحص...</td></tr>
+        </table>
+    </div>
+
+    <!-- 4. فحوصات متقدمة -->
+    <div class="section">
+        <div class="section-header">4. فحوصات متقدمة (الخطوط، الميزات، المستشعرات)</div>
+        <table>
+            <tr><td class="label">الخطوط المكتشفة في النظام:</td><td id="fonts">جاري الفحص...</td></tr>
+            <tr><td class="label">الميزات البرمجية المدعومة:</td><td id="features"></td></tr>
+            <tr><td class="label">حالة الأذونات الحالية:</td><td id="permissions">جاري الفحص...</td></tr>
+            <tr><td class="label">استجابة مستشعر الحركة/التوجيه:</td><td id="sensors">بانتظار حركة الجهاز أو غير مدعوم</td></tr>
+            <tr><td class="label">أداء المعالج (سرعة تنفيذ حلقة):</td><td id="benchmark"></td></tr>
+        </table>
+    </div>
+
+    <!-- 5. البصمات الرقمية -->
+    <div class="section">
+        <div class="section-header">5. البصمات الرقمية (Fingerprints)</div>
+        <table>
+            <tr><td class="label">بصمة الرسوميات (Canvas Hash):</td><td id="canvasFp"></td></tr>
+            <tr><td class="label">بصمة الصوت (AudioContext Hash):</td><td id="audioFp">جاري الحساب...</td></tr>
+            <tr><td class="label">بصمة WebGL Hash:</td><td id="webglFp"></td></tr>
+        </table>
+    </div>
+
+    <!-- 6. أذونات تفاعلية -->
+    <div class="section">
+        <div class="section-header">6. فحوصات تفاعلية (تتطلب موافقة يدوية)</div>
+        <table>
+            <tr><td class="label">الموقع الجغرافي الدقيق (GPS):</td><td id="gps">لم يتم الطلب</td></tr>
+            <tr><td class="label">أجهزة الوسائط المتصلة:</td><td id="mediaDevices">لم يتم الفحص</td></tr>
+        </table>
+        <div class="btn-group">
+            <button onclick="getGPS()">فحص الموقع الجغرافي (GPS)</button>
+            <button onclick="checkMediaDevices()">فحص الكاميرات والميكروفونات</button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
